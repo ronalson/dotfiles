@@ -3,24 +3,24 @@
 ## Automated
 
 ```bash
-# 1. Sign into iCloud, let MDM enrollment finish (Teams/Office/Defender arrive by themselves)
+# 1. Sign into iCloud
 # 2. Then:
 git clone https://github.com/ronalson/dotfiles ~/Code/dotfiles
-cd ~/Code/dotfiles && ./bootstrap.sh work   # or: personal
+cd ~/Code/dotfiles && ./bootstrap.sh
 ```
 
-`bootstrap.sh` handles: Homebrew + all apps/CLIs (`Brewfile.<profile>`), dotfile
-symlinks (stow), oh-my-zsh + plugins, Node (Vite+ on personal, fnm on work),
-macOS defaults, and the Dock layout.
+`bootstrap.sh` handles: Homebrew + all apps/CLIs (`Brewfile`), dotfile
+symlinks (stow), oh-my-zsh + plugins, Node via Vite+, Jupyter kernels for the
+Zed REPL, macOS defaults, and the Dock layout.
 
 ## Manual steps
 
 ### Auth & keys
 - [ ] Generate a new SSH key and add it to GitHub:
   ```bash
-  ssh-keygen -t ed25519 -f ~/.ssh/id_ed_work -C "{EMAIL}"
+  ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -C "{EMAIL}"
   gh auth login   # also authenticates git over HTTPS
-  gh ssh-key add ~/.ssh/id_ed_work.pub --title "work-macbook-$(date +%Y)"
+  gh ssh-key add ~/.ssh/id_ed25519.pub --title "macbook-$(date +%Y)"
   ```
 - [ ] Recreate `~/.secrets` (sourced by `.zshrc`; never committed — copy values
   from vault or the old machine)
@@ -31,7 +31,7 @@ macOS defaults, and the Dock layout.
       name = Ronalson Filho
       email = <email>
   ```
-- [ ] Sign in: Docker Desktop, Claude, Cursor, Figma, Postman
+- [ ] Sign in: Docker Desktop, Claude, Cursor, Figma
 
 ### App settings
 - [ ] **Raycast** — on the old machine: `Raycast Settings → Advanced → Export`;
@@ -51,10 +51,6 @@ macOS defaults, and the Dock layout.
   ```bash
   git clone https://github.com/ronalson/vaibes ~/Code/personal/vaibes
   cd ~/Code/personal/vaibes
-  python3 install.py claude grok pi   # personal
-  python3 install.py claude           # work
+  python3 install.py claude grok pi
   npx skills add ronalson/vaibes
   ```
-
-### Optional
-- [ ] Re-run `./macos/dock.sh` after MDM installs Teams/Edge so they get pinned

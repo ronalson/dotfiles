@@ -5,13 +5,10 @@
 # Symlinks dotfile packages from this repo into $HOME using GNU Stow.
 #
 # Usage:
+#   ./install.sh                        # Stow every package in packages.sh
 #   ./install.sh aerospace git          # Stow specific package(s)
 #   ./install.sh --dry aerospace        # Simulate (no changes)
 #   ./install.sh --delete aerospace     # Unstow package(s)
-#
-# Packages must be named: stowing everything would link both zsh and Zed profiles
-# and packages a machine doesn't use. Run with no arguments to see this
-# machine's list from packages.sh.
 # ===========================================================================
 
 set -euo pipefail
@@ -20,28 +17,10 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$DOTFILES_DIR/packages.sh"
 
 usage() {
-    local profile all=""
-    profile="$(current_profile)"
-    for dir in "$DOTFILES_DIR"/*/; do
-        case "$(basename "$dir")" in
-            docs|macos) ;;  # not stow packages
-            *) all+=" $(basename "$dir")" ;;
-        esac
-    done
-
-    echo "Usage: ./install.sh [--dry] [--delete] [--verbose] <package>..."
+    echo "Usage: ./install.sh [--dry] [--delete] [--verbose] [<package>...]"
     echo ""
-    if [[ -n "$profile" ]]; then
-        echo "This machine uses the '$profile' profile. To stow its packages (from packages.sh):"
-        echo "  ./install.sh $(profile_packages "$profile")"
-    else
-        echo "~/.zshrc isn't stowed yet, so the profile is unknown. Packages per profile (from packages.sh):"
-        echo "  work:     $(profile_packages work)"
-        echo "  personal: $(profile_packages personal)"
-    fi
-    echo ""
-    echo "All packages in the repo:"
-    echo " $all"
+    echo "With no packages, acts on every package in packages.sh:"
+    echo "  ${PACKAGES[*]}"
 }
 
 # --- Parse flags -----------------------------------------------------------
@@ -80,16 +59,8 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# --- Require package names -------------------------------------------------
-if [[ $# -eq 0 ]]; then
-    echo "No packages given, so nothing was changed."
-    echo "Name the packages to stow or unstow. Stowing every package would link both"
-    echo "zsh and Zed profiles, which conflict, and packages this machine doesn't use."
-    echo ""
-    usage
-    exit 1
-fi
-PACKAGES=("$@")
+# --- Packages: the ones named, or all of packages.sh -----------------------
+(( $# > 0 )) && PACKAGES=("$@")
 
 # --- Ensure stow is available ----------------------------------------------
 if ! command -v stow &>/dev/null; then
