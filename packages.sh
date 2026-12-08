@@ -1,21 +1,10 @@
 # ===========================================================================
-# Stow packages per machine profile
+# Stow packages
 # ===========================================================================
-# bootstrap.sh stows these lists and verify.sh checks them. A package that
-# isn't listed for a profile is left alone on that machine.
+# install.sh stows these by default, bootstrap.sh stows them on a new machine,
+# and verify.sh checks them.
 
-profile_packages() {
-    case "$1" in
-        work)     echo aerospace claude ghostty git herdr karabiner zed zed-work zsh zsh-work ;;
-        personal) echo aerospace claude ghostty git herdr karabiner pi zed zed-personal zsh zsh-personal ;;
-    esac
-}
-
-# Profile of this machine, read from the zsh-* package ~/.zshrc links into.
-# Prints nothing when ~/.zshrc isn't stowed.
-current_profile() {
-    { readlink "$HOME/.zshrc" 2>/dev/null || true; } | sed -nE 's#.*/zsh-(work|personal)/.*#\1#p'
-}
+PACKAGES=(aerospace claude ghostty git herdr karabiner pi zed zsh)
 
 # Stow flags for a package. Everything uses --no-folding (file-level links),
 # except karabiner: Karabiner only notices config changes, and keeps the link

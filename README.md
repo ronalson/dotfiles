@@ -12,32 +12,26 @@ Personal macOS configuration managed with [GNU Stow](https://www.gnu.org/softwar
 | `ghostty` | [Ghostty](https://ghostty.org/) terminal emulator | `~/.config/ghostty/` |
 | `herdr` | [Herdr](https://herdr.dev/) terminal workspace manager for coding agents | `~/.config/herdr/` |
 | `karabiner` | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) key remapping | `~/.config/karabiner/` |
-| `zed` | [Zed](https://zed.dev/) keymap, shared by both machines | `~/.config/zed/keymap.json` |
-| `zed-personal` | Zed settings (personal machine) | `~/.config/zed/settings.json` |
-| `zed-work` | Zed settings (work machine) | `~/.config/zed/settings.json` |
-| `pi` | [Pi](https://github.com/earendil-works/pi-mono) settings and extensions (personal machine only) | `~/.pi/agent/` |
-| `zsh` | Shared ZSH setup (oh-my-zsh, editor, prompt), sourced by both profiles' `.zshrc` | `~/.config/zsh/common.zsh` |
-| `zsh-personal` | ZSH config (personal machine) | `~/.zshrc` |
-| `zsh-work` | ZSH config (work machine) | `~/.zshrc` |
+| `zed` | [Zed](https://zed.dev/) settings and keymap | `~/.config/zed/settings.json`, `~/.config/zed/keymap.json` |
+| `pi` | [Pi](https://github.com/earendil-works/pi-mono) settings and extensions | `~/.pi/agent/` |
+| `zsh` | ZSH config (oh-my-zsh, editor, prompt, Node via Vite+) | `~/.zshrc` |
 
 ### Agent setup
 
 Global agent rules, the Claude `scout` and `worker` agent files, role rules,
 and `agent-role` come from [ronalson/vaibes](https://github.com/ronalson/vaibes).
-From a vaibes clone, install them with `python3 install.py claude grok pi` on
-the personal machine, or `python3 install.py claude` on the work machine.
+From a vaibes clone, install them with `python3 install.py claude grok pi`.
 Skills install with `npx skills add ronalson/vaibes`.
 
 Beyond stow packages, the repo also carries:
 
-- `Brewfile.personal`, `Brewfile.work` — every CLI tool, app and font for
-  each machine (`brew bundle`); each file is complete on its own
+- `Brewfile` — every CLI tool, app and font (`brew bundle`)
 - `Brewfile.ignore` — Homebrew packages deliberately left unmanaged, so
   `verify.sh` doesn't report them as untracked
 - `macos/` — system preferences (`defaults.sh`) and Dock layout (`dock.sh`)
 - `bootstrap.sh` — one-shot new-machine setup
-- `packages.sh` — the stow packages each profile uses (read by `bootstrap.sh`
-  and `verify.sh`)
+- `packages.sh` — the stow packages to link (read by `install.sh`,
+  `bootstrap.sh` and `verify.sh`)
 - `verify.sh` — read-only report of where this machine differs from the repo
 - `MIGRATION.md` — manual checklist for what automation can't cover (keys, auth, licenses)
 
@@ -46,21 +40,19 @@ Beyond stow packages, the repo also carries:
 ```bash
 git clone https://github.com/ronalson/dotfiles ~/Code/dotfiles
 cd ~/Code/dotfiles
-./bootstrap.sh work       # or: ./bootstrap.sh personal
+./bootstrap.sh
 ```
 
-Both profiles run: Homebrew → the profile's Brewfile → stow → oh-my-zsh → Node
-→ macOS defaults + Dock. `personal` gets Node, npm and pnpm from
-[Vite+](https://viteplus.dev); `work` gets Node from fnm, installs Rosetta 2,
-and stows `zsh-work` instead of `zsh-personal`.
+It runs: Homebrew → Brewfile → stow → oh-my-zsh → Node, npm and pnpm from
+[Vite+](https://viteplus.dev) → Jupyter kernels for the Zed REPL → macOS
+defaults + Dock.
 
 Then follow [MIGRATION.md](MIGRATION.md) for the manual steps.
 
 ## Checking a machine
 
 ```bash
-./verify.sh              # profile detected from the ~/.zshrc symlink
-./verify.sh personal     # or name it explicitly
+./verify.sh
 ```
 
 Run it after pulling changes made on another machine. It reports, without
@@ -68,14 +60,13 @@ changing anything:
 
 - commits on the remote that haven't been pulled, uncommitted changes, and
   whether the secret-scanning pre-commit hook is enabled
-- files from the profile's packages (`packages.sh`) that aren't symlinked, or
-  that a real file is blocking
-- entries in the profile's Brewfile that aren't installed, or whose app
+- files from the packages in `packages.sh` that aren't symlinked, or that a
+  real file is blocking
+- entries in the Brewfile that aren't installed, or whose app
   exists in `/Applications` but isn't managed by Homebrew
 - Homebrew packages installed here but missing from that Brewfile, and
   available updates (warnings only)
-- oh-my-zsh and its plugins, and Node: `vp env doctor` on personal, the fnm
-  default version on work
+- oh-my-zsh and its plugins, and Node (`vp env doctor`)
 - macOS preferences that differ from `macos/defaults.list`
 - the machine-specific files and auth from MIGRATION.md
 
@@ -94,21 +85,15 @@ fails.
 git clone <repo-url> ~/Code/dotfiles
 cd ~/Code/dotfiles
 
-# 2. Print this machine's package list, then run the command it shows
+# 2. Stow every package listed in packages.sh
 ./install.sh
 ```
-
-`install.sh` only stows the packages you name. Run with no arguments, it
-changes nothing and prints the package list for this machine's profile (from
-`packages.sh`) plus every package in the repo. Stowing everything would link
-both zsh and Zed profiles, which conflict, and packages a machine doesn't use.
 
 ### Stow a specific package
 
 ```bash
 ./install.sh git
 ./install.sh aerospace
-./install.sh zsh-personal   # or zsh-work
 ```
 
 ### Preview changes without applying
@@ -142,12 +127,10 @@ dotfiles/
 ├── herdr/
 │   └── .config/herdr/config.toml            → ~/.config/herdr/config.toml
 ├── zed/
-│   └── .config/zed/keymap.json              → ~/.config/zed/keymap.json
-├── zed-personal/
-│   └── .config/zed/settings.json            → ~/.config/zed/settings.json
-├── zsh/
-│   └── .config/zsh/common.zsh               → ~/.config/zsh/common.zsh
-└── zsh-personal/
+│   └── .config/zed/
+│       ├── keymap.json                      → ~/.config/zed/keymap.json
+│       └── settings.json                    → ~/.config/zed/settings.json
+└── zsh/
     └── .zshrc                               → ~/.zshrc
 ```
 
@@ -248,32 +231,12 @@ Without `context_window_size`, only the uncolored bar and percentage are shown.
 
 Line 2 is a single black `·` that separates the status line from Claude Code's mode indicator. Claude Code trims blank lines, so the line needs visible content.
 
-## Machine profiles
+## Global npm packages
 
-`zsh-personal`/`zsh-work` and `zed-personal`/`zed-work` are pairs: each pair
-targets the same file (`~/.zshrc`, `~/.config/zed/settings.json`), so only one
-of each should be stowed at a time:
-
-```bash
-# Switch from personal to work
-./install.sh --delete zsh-personal zed-personal
-./install.sh zsh-work zed-work
-```
-
-Both zsh profiles source `~/.config/zsh/common.zsh` (the `zsh` package) for
-the setup they share, so each `.zshrc` holds only what differs between machines.
-Zed can't include one settings file from another, so each Zed profile is a
-complete copy.
-
-Zed writes settings changed in its UI straight into the linked file. Each
-machine having its own settings file means those edits never collide with the
-other machine's, even when they sit uncommitted for a while. A setting you want
-on both machines has to be copied into both files.
-
-On the personal profile, global npm packages go through Vite+ (`vp install -g`,
-`vp remove -g`, `vp update -g`, `vp list -g`), which keeps them across Node
-versions. `zsh-personal` refuses `npm -g` and `pnpm -g` typed in the shell,
-since those would install into a single Node version's directory.
+Global npm packages go through Vite+ (`vp install -g`, `vp remove -g`,
+`vp update -g`, `vp list -g`), which keeps them across Node versions. `.zshrc`
+refuses `npm -g` and `pnpm -g` typed in the shell, since those would install
+into a single Node version's directory.
 
 ## Secret scanning
 

@@ -1,6 +1,3 @@
-# Personal machine. Shared setup (oh-my-zsh, editor, prompt) lives in
-# ~/.config/zsh/common.zsh, from the zsh package.
-
 # Completion dirs must join fpath BEFORE oh-my-zsh loads, because OMZ runs the
 # only compinit. Added after it, they are missed until the dump is rebuilt.
 if [[ -d "$HOME/.docker/completions" ]]; then
@@ -10,7 +7,49 @@ if [[ -d "$HOME/.grok/completions/zsh" ]]; then
   fpath=("$HOME/.grok/completions/zsh" $fpath)
 fi
 
-source "$HOME/.config/zsh/common.zsh"
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+plugins=(git z zsh-autosuggestions zsh-syntax-highlighting)
+
+# Skip OMZ's check for group/world-writable completion dirs. It runs on every
+# startup and only matters on multi-user machines.
+export ZSH_DISABLE_COMPFIX=true
+
+# OMZ runs the only compinit; don't add a second one, it doubles the cost.
+source "$ZSH/oh-my-zsh.sh"
+
+export EDITOR="zed --wait"
+export VISUAL="$EDITOR"
+
+alias python=python3
+alias pip=pip3
+
+typeset -U path
+path=("$HOME/.local/bin" $path)
+export PATH
+
+# Node version in RPROMPT, shown only in a directory with package.json.
+# precmd runs before every prompt, which also covers `cd` and version switches.
+typeset -g NODE_RPROMPT=""
+
+__update_node_rprompt() {
+  # Do nothing if ZLE isn't active (e.g. zsh -i -c exit benchmarks)
+  [[ -o zle ]] || return
+
+  if [[ -f "$PWD/package.json" ]]; then
+    local v
+    v="$(command node -v 2>/dev/null)" || v=""
+    NODE_RPROMPT="${v:+v${v#v}}"
+  else
+    NODE_RPROMPT=""
+  fi
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd __update_node_rprompt
+
+setopt prompt_subst
+RPROMPT='${NODE_RPROMPT}'
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
@@ -55,7 +94,7 @@ export PATH="$HOME/.grok/bin:$PATH"
 # <<< grok installer <<<
 
 # Grok's installer also ships ~/.grok/bin/agent and prepends that directory,
-# which hides Cursor's agent. ~/.local/bin is already on PATH from common.zsh;
+# which hides Cursor's agent. ~/.local/bin is already on PATH from above;
 # putting it first again makes `agent` the Cursor CLI. `grok` still resolves
 # through the symlink in ~/.local/bin.
 path=("$HOME/.local/bin" $path)

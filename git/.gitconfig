@@ -1,4 +1,4 @@
-# Machine-specific settings (user identity, work-only includes) live in
+# Machine-specific settings (user identity) live in
 # ~/.gitconfig.local — untracked, created by hand. See MIGRATION.md.
 [include]
     path = ~/.gitconfig.local
