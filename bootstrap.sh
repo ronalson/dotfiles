@@ -83,7 +83,19 @@ else
         VP_NODE_MANAGER=yes VP_PM_MANAGER=yes VP_BUN_MANAGER=no bash
 fi
 
-# --- 7. macOS preferences + Dock --------------------------------------------------
+# --- 7. Jupyter kernels for the Zed REPL ---------------------------------------------
+# Zed's REPL runs Jupyter kernels: Deno for TypeScript/JavaScript, ipykernel for
+# Python. Zed also offers a project's own venvs, so this Python kernel is the
+# fallback for files outside a project with one. macOS's system Python can't run
+# it, so it gets its own uv venv.
+info "Registering Jupyter kernels for the Zed REPL..."
+deno jupyter --install
+repl_venv="$HOME/.local/share/zed-repl/python"
+[[ -x "$repl_venv/bin/python" ]] || uv venv "$repl_venv"
+uv pip install --python "$repl_venv/bin/python" --upgrade ipykernel
+"$repl_venv/bin/python" -m ipykernel install --user --name python3 --display-name "Python 3"
+
+# --- 8. macOS preferences + Dock --------------------------------------------------
 info "Applying macOS defaults..."
 "$DOTFILES_DIR/macos/defaults.sh"
 "$DOTFILES_DIR/macos/dock.sh"

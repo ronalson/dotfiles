@@ -12,10 +12,12 @@ tap "nikitabobko/tap"
 
 # --- CLI tools -------------------------------------------------------------
 brew "betterleaks"
+brew "deno"
 brew "dockutil"
 brew "gh"
 brew "herdr"
 brew "stow"
+brew "uv"
 
 # --- Fonts -------------------------------------------------------------------
 cask "font-fira-code"
