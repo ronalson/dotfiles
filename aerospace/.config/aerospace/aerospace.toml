@@ -4,7 +4,7 @@
 # Docs: https://nikitabobko.github.io/AeroSpace/guide
 #
 # Workspaces:
-#   1       = AI (Claude, Codex, T3 Code)
+#   1       = AI (Claude, Codex)
 #   2, 3, 4 = Coding (Zed + Ghostty, manually placed)
 #   W       = Web (Firefox)
 #   C       = Communication (Discord)
@@ -209,10 +209,6 @@ run = 'move-node-to-workspace 1'
 
 [[on-window-detected]]
 if.app-id = 'com.openai.codex'
-run = 'move-node-to-workspace 1'
-
-[[on-window-detected]]
-if.app-id = 'com.t3tools.t3code'
 run = 'move-node-to-workspace 1'
 
 # --- Workspace B: Browser ---------------------------------------------------
