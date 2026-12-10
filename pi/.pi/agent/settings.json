@@ -1,13 +1,12 @@
 {
   "lastChangelogVersion": "1.8.0",
-  "defaultProvider": "xai",
-  "defaultModel": "grok-4.7",
+  "defaultProvider": "radius",
+  "defaultModel": "balanced",
   "defaultThinkingLevel": "high",
   "theme": "dark",
   "enabledModels": [
     "openrouter/z-ai/glm-5.3-flash",
     "openrouter/z-ai/glm-5.3",
-    "xai/grok-4.7",
     "openrouter/deepseek/deepseek-v4.1-flash",
     "radius/balanced",
     "radius/cheap",

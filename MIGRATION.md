@@ -51,6 +51,6 @@ Zed REPL, macOS defaults, and the Dock layout.
   ```bash
   git clone https://github.com/ronalson/vaibes ~/Code/personal/vaibes
   cd ~/Code/personal/vaibes
-  python3 install.py claude grok pi
+  python3 install.py claude pi agy
   npx skills add ronalson/vaibes
   ```
