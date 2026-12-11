@@ -10,6 +10,6 @@
 [merge]
 	tool = zed
 [difftool "zed"]
-	cmd = zed --wait --diff $LOCAL $REMOTE
+	cmd = zed --wait --diff \"$LOCAL\" \"$REMOTE\"
 [mergetool "zed"]
-	cmd = zed --wait $MERGED
+	cmd = zed --wait \"$MERGED\"
