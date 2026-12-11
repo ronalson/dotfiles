@@ -46,7 +46,7 @@ Zed REPL, macOS defaults, and the Dock layout.
 - [ ] Raycast, Shottr — screen recording / accessibility
 
 ### Agent setup
-- [ ] Install the global agent rules, role files and `agent-role` from
+- [ ] Install the global agent rules from
   [ronalson/vaibes](https://github.com/ronalson/vaibes), then its skills:
   ```bash
   git clone https://github.com/ronalson/vaibes ~/Code/personal/vaibes
