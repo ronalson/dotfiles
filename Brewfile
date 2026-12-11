@@ -15,7 +15,6 @@ brew "betterleaks"
 brew "deno"
 brew "dockutil"
 brew "gh"
-brew "herdr"
 brew "stow"
 brew "uv"
 

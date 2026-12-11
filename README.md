@@ -10,7 +10,6 @@ Personal macOS configuration managed with [GNU Stow](https://www.gnu.org/softwar
 | `aerospace` | [AeroSpace](https://github.com/nikitabobko/AeroSpace) tiling window manager | `~/.config/aerospace/` |
 | `git` | Git config, global ignore | `~/.gitconfig`, `~/.gitignore_global`, `~/.config/git/` |
 | `ghostty` | [Ghostty](https://ghostty.org/) terminal emulator | `~/.config/ghostty/` |
-| `herdr` | [Herdr](https://herdr.dev/) terminal workspace manager for coding agents | `~/.config/herdr/` |
 | `karabiner` | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) key remapping | `~/.config/karabiner/` |
 | `zed` | [Zed](https://zed.dev/) settings and keymap | `~/.config/zed/settings.json`, `~/.config/zed/keymap.json` |
 | `pi` | [Pi](https://github.com/earendil-works/pi-mono) settings and extensions | `~/.pi/agent/` |
@@ -18,10 +17,10 @@ Personal macOS configuration managed with [GNU Stow](https://www.gnu.org/softwar
 
 ### Agent setup
 
-Global agent rules, the Claude `scout` and `worker` agent files, role rules,
-and `agent-role` come from [ronalson/vaibes](https://github.com/ronalson/vaibes).
-From a vaibes clone, install them with `python3 install.py claude pi agy`.
-Skills install with `npx skills add ronalson/vaibes`.
+The global agent rules and skills come from
+[ronalson/vaibes](https://github.com/ronalson/vaibes). From a vaibes clone,
+`python3 install.py claude pi agy` writes the rules into each tool's global
+instructions file. Skills install with `npx skills add ronalson/vaibes`.
 
 Beyond stow packages, the repo also carries:
 
@@ -124,8 +123,6 @@ dotfiles/
 │   └── .config/karabiner/                   → ~/.config/karabiner/ (whole directory)
 ├── ghostty/
 │   └── .config/ghostty/config.ghostty       → ~/.config/ghostty/config.ghostty
-├── herdr/
-│   └── .config/herdr/config.toml            → ~/.config/herdr/config.toml
 ├── zed/
 │   └── .config/zed/
 │       ├── keymap.json                      → ~/.config/zed/keymap.json
