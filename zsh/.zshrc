@@ -18,6 +18,10 @@ source "$ZSH/oh-my-zsh.sh"
 export EDITOR="zed --wait"
 export VISUAL="$EDITOR"
 
+# Model for quick read-only Pi scouts. The vaibes delegation rules read it, so
+# switching models changes this line, not the rules.
+export PI_SCOUT_MODEL="radius/deepseek-v4.1-flash"
+
 alias python=python3
 alias pip=pip3
 
