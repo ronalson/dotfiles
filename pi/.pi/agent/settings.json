@@ -1,16 +1,15 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.1",
   "defaultProvider": "radius",
-  "defaultModel": "balanced",
+  "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "high",
   "theme": "dark",
   "enabledModels": [
     "openrouter/z-ai/glm-5.3-flash",
     "openrouter/z-ai/glm-5.3",
     "openrouter/deepseek/deepseek-v4.1-flash",
-    "radius/balanced",
-    "radius/cheap",
-    "radius/precise",
+    "radius/gpt-6.2-sol",
+    "radius/deepseek-v4.1-flash",
     "pi-claude-cli/claude-sonnet-5-5",
     "pi-claude-cli/claude-opus-5-5",
     "pi-claude-cli/claude-fable-5-2",
@@ -24,5 +23,6 @@
       "extensions": []
     },
     "git:github.com/dmmulroy/pi-claude-cli@04f4c184957811a775baaed266fdd48974439e28"
-  ]
+  ],
+  "radiusIntroShown": true
 }
