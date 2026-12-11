@@ -17,12 +17,12 @@
     "pi-claude-cli/claude-haiku-5-5"
   ],
   "packages": [
-    "npm:@plannotator/pi-extension",
-    "npm:@earendil-works/pi-radius",
+    "npm:@plannotator/pi-extension@0.29.26",
+    "npm:@earendil-works/pi-radius@0.1.19",
     {
       "source": "git:git@github.com:ronalson/pi-permission-gate@v0.5.0",
       "extensions": []
     },
-    "git:github.com/dmmulroy/pi-claude-cli"
+    "git:github.com/dmmulroy/pi-claude-cli@04f4c184957811a775baaed266fdd48974439e28"
   ]
 }
